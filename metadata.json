@@ -1,0 +1,8 @@
+{
+  "name": "Remix: protfoilo",
+  "description": "An interactive, high-fidelity illustration and design agency portfolio with beautiful animated examples, browser mockup showcases, custom design filters, and detailed case studies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
