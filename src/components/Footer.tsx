@@ -102,14 +102,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     Projects
                   </button>
                 </li>
-                <li>
-                  <button 
-                    onClick={() => onNavigate('faqs')} 
-                    className="text-neutral-400 hover:text-white transition-all duration-300 hover:translate-x-1 flex items-center gap-1 cursor-pointer font-medium text-left"
-                  >
-                    FAQs
-                  </button>
-                </li>
               </ul>
             </div>
 

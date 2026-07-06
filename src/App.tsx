@@ -3,7 +3,6 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Portfolio } from './components/Portfolio';
 import { Testimonials } from './components/Testimonials';
-import { FAQs } from './components/FAQs';
 import { Footer } from './components/Footer';
 import { BookingModal } from './components/BookingModal';
 import { DesignerPortfolio } from './components/DesignerPortfolio';
@@ -64,9 +63,6 @@ export default function App() {
 
         {/* Testimonials / User Reviews Section */}
         <Testimonials />
-
-        {/* Accordion FAQs */}
-        <FAQs />
       </div>
 
       {/* Polish footer */}
