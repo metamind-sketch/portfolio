@@ -59,7 +59,7 @@ export const Header: React.FC<HeaderProps> = ({ onBookMeeting, onNavigate, onSwi
             onClick={() => handleLinkClick('work')} 
             className="hover:text-[#0066CC] transition-colors cursor-pointer"
           >
-            Work
+            Projects
           </button>
         </nav>
 
@@ -102,7 +102,7 @@ export const Header: React.FC<HeaderProps> = ({ onBookMeeting, onNavigate, onSwi
             onClick={() => handleLinkClick('work')}
             className="text-left font-medium text-neutral-700 hover:text-[#0066CC] py-1"
           >
-            Work
+            Projects
           </button>
           <button
             onClick={() => {

@@ -13,6 +13,7 @@ import {
   Image as ImageIcon, 
   Briefcase, 
   User, 
+  Users,
   Compass, 
   X,
   FileText,
@@ -2108,7 +2109,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookMeeting }) => {
       <section id="my-projects" className="py-24 px-6 md:px-12 max-w-7xl mx-auto relative">
         
         {/* --- Header matching user's video screen --- */}
-        <div className="bg-[#FAF7F2] border border-amber-900/10 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 mb-12 shadow-[0_2px_10px_rgba(0,0,0,0.01)] relative overflow-hidden">
+        <div className="bg-[#FAF7F2] border border-amber-900/10 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-center gap-6 mb-12 shadow-[0_2px_10px_rgba(0,0,0,0.01)] relative overflow-hidden">
           {/* Left Floral Line Decoration */}
           <div className="absolute left-0 top-0 bottom-0 w-24 opacity-25 flex items-center justify-center pointer-events-none">
             <svg viewBox="0 0 100 100" className="w-full h-full text-amber-700" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -2120,15 +2121,15 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookMeeting }) => {
             </svg>
           </div>
 
-          <div className="text-center sm:text-left z-10 sm:ml-12">
-            <h2 className="text-3xl sm:text-4xl font-serif font-black tracking-widest text-[#B33A1F] uppercase">
+          <div className="text-center z-10">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-black tracking-tight text-[#B33A1F] uppercase">
               MY PROJECTS
             </h2>
-            <div className="h-[2px] bg-[#B33A1F]/30 w-32 mx-auto sm:mx-0 mt-2" />
+            <div className="h-[3px] bg-[#B33A1F] w-20 mx-auto mt-3 rounded-full" />
           </div>
 
           {/* Right Barcode/Stripe lines matching the screen */}
-          <div className="flex gap-1 opacity-20 pointer-events-none z-10">
+          <div className="absolute right-6 top-1/2 -translate-y-1/2 hidden sm:flex gap-1 opacity-20 pointer-events-none z-10">
             {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
               <div key={i} className="w-[3px] h-12 bg-neutral-900" />
             ))}
@@ -2463,42 +2464,87 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookMeeting }) => {
                                   </div>
                                 </div>
 
-                                {/* Card 2: Dove Negative Space & Split Brand Identities (Matching the user's uploaded images with no empty space) */}
+                                {/* Card 2: Organic Company & Split Brand Identities (Matching the user's uploaded images with no empty space) */}
                                 <div 
                                   onClick={() => setSelectedProject({
-                                    title: "Minimalist Dove & Split Brand Identities",
-                                    description: "Masterful graphic designs spanning minimalist negative-space animal silhouettes and high-contrast split-branding corporate identity assets.",
-                                    details: "The Minimalist Dove logo utilizes organic negative space curves on a clean, eye-safe grey background to form a soaring bird of peace and innovation. The Split Brand Identity represents a dual-concept presentation, showing a white vector symbol on a dark textured canvas next to its black-on-transparent vector original, demonstrating pure geometric versatility.",
+                                    title: "Organic Leaf Bird & Split Brand Identities",
+                                    description: "Masterful graphic designs spanning organic negative-space animal silhouettes and high-contrast split-branding corporate identity assets.",
+                                    details: "The Organic Leaf Bird logo utilizes warm olive-to-forest green gradients on a clean white background to form a bird and plant hybrid representing growth and natural harmony. The Split Brand Identity represents a dual-concept presentation, showing a white vector symbol on a dark textured canvas next to its black-on-transparent vector original, demonstrating pure geometric versatility.",
                                     toolsUsed: ['Vector Illustration', 'Corporate Identity', 'Logo Design', 'SVG Typography', 'Dual-Tone Branding'],
                                     visualElement: (
                                       <div className="w-full h-full bg-[#0a0f1d] flex flex-col justify-between items-stretch p-0 border border-slate-800 min-h-[320px]">
-                                        {/* Dove Showcase inside the visualElement */}
-                                        <div className="flex-1 bg-[#EAEAEA] flex items-center justify-center p-6 relative overflow-hidden">
-                                          <svg viewBox="0 0 200 200" className="w-auto h-32 max-h-[90%]" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M 45 170 
-                                                     C 40 170, 38 165, 41 155 
-                                                     C 48 135, 52 110, 38 85 
-                                                     C 25 60, 28 40, 55 30 
-                                                     C 72 24, 88 32, 94 48
-                                                     C 98 40, 108 30, 122 25
-                                                     C 145 17, 165 30, 160 55
-                                                     C 155 80, 142 115, 148 135
-                                                     C 152 150, 148 160, 140 160
-                                                     C 132 160, 128 152, 126 142
-                                                     C 122 120, 130 95, 130 75
-                                                     C 130 55, 118 45, 108 45
-                                                     C 98 45, 92 52, 92 62
-                                                     C 92 72, 98 82, 102 92
-                                                     C 106 102, 102 115, 94 125
-                                                     C 86 135, 74 145, 62 145
-                                                     C 52 145, 48 135, 52 122
-                                                     C 55 112, 60 102, 60 92
-                                                     C 60 82, 52 75, 45 75
-                                                     C 38 75, 34 82, 34 92
-                                                     C 34 105, 40 120, 44 135
-                                                     C 48 150, 48 165, 45 170 Z" 
-                                                   fill="#111111" />
-                                            <circle cx="106" cy="58" r="3" fill="#111111" />
+                                        {/* Organic Showcase inside the visualElement */}
+                                        <div className="flex-1 bg-white flex items-center justify-center p-6 relative overflow-hidden">
+                                          <svg viewBox="0 0 160 160" className="w-auto h-32 max-h-[90%]" xmlns="http://www.w3.org/2000/svg">
+                                            <defs>
+                                              <linearGradient id="organicLeafGradModal" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stopColor="#8A9A5B" />
+                                                <stop offset="50%" stopColor="#2E7D32" />
+                                                <stop offset="100%" stopColor="#1B5E20" />
+                                              </linearGradient>
+                                            </defs>
+                                            <g transform="translate(0, -5)">
+                                              {/* Central Bird Neck & Head */}
+                                              <path 
+                                                d="M 80,95 
+                                                   C 78,75 72,65 70,55 
+                                                   C 68,45 70,35 80,32 
+                                                   C 85,30 90,34 92,38 
+                                                   C 90,40 86,40 84,38 
+                                                   C 80,36 77,39 77,44 
+                                                   C 77,49 81,53 82,58 
+                                                   C 83,63 81,75 80,95 Z" 
+                                                fill="url(#organicLeafGradModal)" 
+                                              />
+                                              {/* Left Leaf curving up */}
+                                              <path 
+                                                d="M 80,95 
+                                                   C 60,95 45,80 42,60 
+                                                   C 40,50 43,40 48,35 
+                                                   C 49,38 52,45 54,50 
+                                                   C 58,58 68,70 80,95 Z" 
+                                                fill="url(#organicLeafGradModal)" 
+                                                opacity="0.9"
+                                              />
+                                              {/* Right Leaf curving up */}
+                                              <path 
+                                                d="M 80,95 
+                                                   C 100,95 115,80 118,60 
+                                                   C 120,50 117,40 112,35 
+                                                   C 111,38 108,45 106,50 
+                                                   C 102,58 92,70 80,95 Z" 
+                                                fill="url(#organicLeafGradModal)" 
+                                              />
+                                              {/* Cutout Leaf details (veins) */}
+                                              <path 
+                                                d="M 55,62 C 50,58 47,52 46,46 C 51,50 54,55 55,62 Z" 
+                                                fill="#FFFFFF" 
+                                                opacity="0.45"
+                                              />
+                                              <path 
+                                                d="M 105,62 C 110,58 113,52 114,46 C 109,50 106,55 105,62 Z" 
+                                                fill="#FFFFFF" 
+                                                opacity="0.45"
+                                              />
+                                            </g>
+                                            <text 
+                                              x="80" 
+                                              y="122" 
+                                              textAnchor="middle" 
+                                              fill="#111111" 
+                                              style={{ fontFamily: '"Inter", sans-serif', fontWeight: 900, fontSize: '13px', letterSpacing: '0.08em' }}
+                                            >
+                                              COMPANY
+                                            </text>
+                                            <text 
+                                              x="80" 
+                                              y="136" 
+                                              textAnchor="middle" 
+                                              fill="#666666" 
+                                              style={{ fontFamily: '"Inter", sans-serif', fontWeight: 600, fontSize: '8px', letterSpacing: '0.06em' }}
+                                            >
+                                              Tagline Here
+                                            </text>
                                           </svg>
                                         </div>
 
@@ -2555,33 +2601,78 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookMeeting }) => {
                                   
                                   {/* Render exact visual content layout with no empty space */}
                                   <div className="w-full flex flex-col items-stretch justify-between flex-1">
-                                    {/* Logo 1: Dove Negative Space Logo */}
-                                    <div className="flex-1 bg-[#EAEAEA] flex items-center justify-center p-3 relative overflow-hidden">
-                                      <svg viewBox="0 0 200 200" className="w-auto h-20 max-h-[90%] transition-transform group-hover:scale-105 duration-300" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M 45 170 
-                                                 C 40 170, 38 165, 41 155 
-                                                 C 48 135, 52 110, 38 85 
-                                                 C 25 60, 28 40, 55 30 
-                                                 C 72 24, 88 32, 94 48
-                                                 C 98 40, 108 30, 122 25
-                                                 C 145 17, 165 30, 160 55
-                                                 C 155 80, 142 115, 148 135
-                                                 C 152 150, 148 160, 140 160
-                                                 C 132 160, 128 152, 126 142
-                                                 C 122 120, 130 95, 130 75
-                                                 C 130 55, 118 45, 108 45
-                                                 C 98 45, 92 52, 92 62
-                                                 C 92 72, 98 82, 102 92
-                                                 C 106 102, 102 115, 94 125
-                                                 C 86 135, 74 145, 62 145
-                                                 C 52 145, 48 135, 52 122
-                                                 C 55 112, 60 102, 60 92
-                                                 C 60 82, 52 75, 45 75
-                                                 C 38 75, 34 82, 34 92
-                                                 C 34 105, 40 120, 44 135
-                                                 C 48 150, 48 165, 45 170 Z" 
-                                               fill="#111111" />
-                                        <circle cx="106" cy="58" r="3" fill="#111111" />
+                                    {/* Logo 1: Organic Company Logo */}
+                                    <div className="flex-1 bg-white flex items-center justify-center p-3 relative overflow-hidden">
+                                      <svg viewBox="0 0 160 160" className="w-auto h-20 max-h-[90%] transition-transform group-hover:scale-105 duration-300" xmlns="http://www.w3.org/2000/svg">
+                                        <defs>
+                                          <linearGradient id="organicLeafGradCard" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stopColor="#8A9A5B" />
+                                            <stop offset="50%" stopColor="#2E7D32" />
+                                            <stop offset="100%" stopColor="#1B5E20" />
+                                          </linearGradient>
+                                        </defs>
+                                        <g transform="translate(0, -5)">
+                                          {/* Central Bird Neck & Head */}
+                                          <path 
+                                            d="M 80,95 
+                                               C 78,75 72,65 70,55 
+                                               C 68,45 70,35 80,32 
+                                               C 85,30 90,34 92,38 
+                                               C 90,40 86,40 84,38 
+                                               C 80,36 77,39 77,44 
+                                               C 77,49 81,53 82,58 
+                                               C 83,63 81,75 80,95 Z" 
+                                            fill="url(#organicLeafGradCard)" 
+                                          />
+                                          {/* Left Leaf curving up */}
+                                          <path 
+                                            d="M 80,95 
+                                               C 60,95 45,80 42,60 
+                                               C 40,50 43,40 48,35 
+                                               C 49,38 52,45 54,50 
+                                               C 58,58 68,70 80,95 Z" 
+                                            fill="url(#organicLeafGradCard)" 
+                                            opacity="0.9"
+                                          />
+                                          {/* Right Leaf curving up */}
+                                          <path 
+                                            d="M 80,95 
+                                               C 100,95 115,80 118,60 
+                                               C 120,50 117,40 112,35 
+                                               C 111,38 108,45 106,50 
+                                               C 102,58 92,70 80,95 Z" 
+                                            fill="url(#organicLeafGradCard)" 
+                                          />
+                                          {/* Cutout Leaf details (veins) */}
+                                          <path 
+                                            d="M 55,62 C 50,58 47,52 46,46 C 51,50 54,55 55,62 Z" 
+                                            fill="#FFFFFF" 
+                                            opacity="0.45"
+                                          />
+                                          <path 
+                                            d="M 105,62 C 110,58 113,52 114,46 C 109,50 106,55 105,62 Z" 
+                                            fill="#FFFFFF" 
+                                            opacity="0.45"
+                                          />
+                                        </g>
+                                        <text 
+                                          x="80" 
+                                          y="122" 
+                                          textAnchor="middle" 
+                                          fill="#111111" 
+                                          style={{ fontFamily: '"Inter", sans-serif', fontWeight: 900, fontSize: '13px', letterSpacing: '0.08em' }}
+                                        >
+                                          COMPANY
+                                        </text>
+                                        <text 
+                                          x="80" 
+                                          y="136" 
+                                          textAnchor="middle" 
+                                          fill="#666666" 
+                                          style={{ fontFamily: '"Inter", sans-serif', fontWeight: 600, fontSize: '8px', letterSpacing: '0.06em' }}
+                                        >
+                                          Tagline Here
+                                        </text>
                                       </svg>
                                     </div>
 
@@ -2632,7 +2723,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookMeeting }) => {
                                   </div>
                                   
                                   <div className="w-full text-center py-2 bg-[#050913] border-t border-white/5 z-20">
-                                    <div className="text-[6.5px] sm:text-[7.5px] tracking-[0.25em] font-sans font-black text-white/95 uppercase">DOVE &amp; SPLIT BRAND</div>
+                                    <div className="text-[6.5px] sm:text-[7.5px] tracking-[0.25em] font-sans font-black text-white/95 uppercase">ORGANIC &amp; SPLIT BRAND</div>
                                   </div>
                                 </div>
 
@@ -2696,85 +2787,171 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookMeeting }) => {
                             {/* ADS AGENCY & LANDING PAGES / CORPORATE MODELS (Second & Third Images) */}
                             {(activeProjectTab === 'Ads Agency' || activeProjectTab === 'Landing Page Design') && (
                               <>
-                                {/* Card 1: EMOGEN (3D Globe hand - Modern blue tech corporate model) */}
+                                {/* Card 1: AI VIBE CODING MASTERY Standard (Image 1) */}
                                 <div 
                                   onClick={() => setSelectedProject({
-                                    title: "EMOGEN Corporate Systems Branding",
-                                    description: "Premium corporate identity featuring a 3D metallic globe-hand vector.",
-                                    details: "Designed for advanced engineering and aerospace systems. Leverages clean metallic blues with custom gradients to convey innovation and trust.",
-                                    toolsUsed: ['Adobe Illustrator', 'Cinema 4D', 'Vector Gradients'],
+                                    title: "AI Vibe Coding Mastery - Poster v1",
+                                    description: "Standard promotional advertisement banner designed for the 3-in-1 AI Vibe Coding Mastery bundle.",
+                                    details: "A beautiful, premium digital banner featuring an executive dark theme, neon-glowing laptop interface, custom-illustrated waving robot, and clean promotional copy promoting a high-yield learning path.",
+                                    toolsUsed: ['UI/UX Design', 'Figma', 'Vector Illustration', 'Marketing Design'],
                                     visualElement: (
-                                      <div className="w-full h-full bg-[#09152C] flex flex-col justify-center items-center text-white p-4">
-                                        <div className="w-12 h-12 rounded-full border border-blue-500/40 flex items-center justify-center bg-blue-950/50 mb-2">
-                                          <Compass className="w-6 h-6 text-blue-400 animate-spin" style={{ animationDuration: '20s' }} />
+                                      <div className="w-full h-full bg-[#050112] flex items-center justify-between p-4 relative overflow-hidden text-white font-sans">
+                                        {/* Background gradient effects */}
+                                        <div className="absolute top-1/2 left-2/3 -translate-y-1/2 -translate-x-1/2 w-48 h-48 bg-purple-600/20 rounded-full blur-2xl pointer-events-none" />
+                                        <div className="absolute top-1/3 left-1/4 -translate-y-1/2 -translate-x-1/2 w-32 h-32 bg-cyan-600/10 rounded-full blur-2xl pointer-events-none" />
+                                        
+                                        {/* Left Side Content */}
+                                        <div className="flex-1 flex flex-col justify-center items-start z-10 max-w-[55%]">
+                                          <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-[6px] sm:text-[7px] uppercase font-black tracking-widest px-1.5 py-0.5 rounded-full mb-1">
+                                            3 In 1 Bundle
+                                          </div>
+                                          <h1 className="text-[11px] sm:text-xs font-black tracking-tight leading-none text-white uppercase drop-shadow-md">
+                                            AI VIBE CODING <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">MASTERY</span>
+                                          </h1>
+                                          <p className="text-[5.5px] sm:text-[6px] text-cyan-300 font-mono tracking-wider uppercase mt-1 leading-none">
+                                            No coding experience needed
+                                          </p>
+                                          <div className="flex items-center gap-1.5 mt-2 bg-yellow-500/10 border border-yellow-500/20 px-1 py-0.5 rounded">
+                                            <span className="text-[6.5px] sm:text-[7.5px] font-black text-yellow-400">₹699 ONLY</span>
+                                            <span className="text-[5px] sm:text-[5.5px] text-neutral-400 line-through">₹2,999</span>
+                                          </div>
                                         </div>
-                                        <div className="text-lg font-sans font-black tracking-widest">EMOGEN</div>
+
+                                        {/* Right Side Vector Scene */}
+                                        <div className="flex items-center justify-center gap-1 z-10 relative">
+                                          {/* Glowing Laptop */}
+                                          <div className="relative">
+                                            <svg viewBox="0 0 100 60" className="w-[72px] sm:w-[84px] h-auto drop-shadow-[0_0_12px_rgba(34,211,238,0.3)]">
+                                              <rect x="15" y="5" width="70" height="42" rx="3" fill="#0f0b29" stroke="#1e1548" strokeWidth="1" />
+                                              <rect x="17" y="7" width="66" height="38" rx="2" fill="#04020f" />
+                                              <circle cx="50" cy="26" r="12" fill="none" stroke="#22d3ee" strokeWidth="1" strokeDasharray="3 1" />
+                                              <text x="50" y="29" textAnchor="middle" fill="#22d3ee" className="font-sans font-black text-[10px]">AI</text>
+                                              <path d="M 5,47 L 95,47 C 95,47 92,54 85,54 L 15,54 C 8,54 5,47 5,47 Z" fill="#2d3748" />
+                                              <rect x="35" y="48" width="30" height="2" fill="#4a5568" rx="0.5" />
+                                            </svg>
+                                          </div>
+                                          {/* Mini Waving Robot */}
+                                          <div className="absolute -left-3 bottom-0 scale-75">
+                                            <svg viewBox="0 0 60 70" className="w-[32px] sm:w-[36px] h-auto drop-shadow-[0_0_8px_rgba(168,85,247,0.35)]">
+                                              <rect x="12" y="15" width="36" height="26" rx="10" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.5" />
+                                              <rect x="16" y="19" width="28" height="18" rx="6" fill="#0a0524" />
+                                              <ellipse cx="23" cy="28" rx="3.5" ry="2.5" fill="#22d3ee" />
+                                              <ellipse cx="37" cy="28" rx="3.5" ry="2.5" fill="#22d3ee" />
+                                              <rect x="29" y="8" width="2" height="7" fill="#cbd5e1" />
+                                              <circle cx="30" cy="7" r="2.5" fill="#a855f7" />
+                                              <rect x="18" y="44" width="24" height="20" rx="8" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.5" />
+                                              <circle cx="30" cy="52" r="3.5" fill="#a855f7" opacity="0.8" />
+                                              <path d="M 18,48 C 12,46 8,36 10,34 C 12,32 16,40 18,44 Z" fill="#ffffff" />
+                                              <path d="M 42,48 C 48,50 52,56 50,58 C 48,60 44,52 42,48 Z" fill="#ffffff" />
+                                            </svg>
+                                          </div>
+                                        </div>
                                       </div>
                                     )
                                   })}
-                                  className="bg-[#09152C] rounded-xl p-4 flex flex-col justify-between h-28 sm:h-32 text-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer relative overflow-hidden group border border-blue-950/20"
+                                  className="bg-[#050112] rounded-xl p-3 flex flex-col justify-between h-28 sm:h-32 text-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer relative overflow-hidden group border border-purple-950/20"
                                 >
-                                  <div className="absolute inset-0 bg-gradient-to-br from-blue-600/10 via-transparent to-transparent pointer-events-none" />
+                                  {/* Preview layout in the bento grid card */}
+                                  <div className="absolute inset-0 bg-radial from-purple-500/5 to-transparent pointer-events-none group-hover:from-purple-500/10 transition-all z-10" />
                                   <div className="flex justify-between items-start">
-                                    <span className="text-[7px] uppercase tracking-widest text-blue-400 font-bold">Innovation</span>
-                                    <span className="text-[7px] text-blue-300/60 font-mono">EMG-26</span>
+                                    <span className="text-[6.5px] sm:text-[7px] uppercase tracking-widest text-purple-400 font-bold bg-purple-500/10 px-1 py-0.5 rounded">3-in-1 Ad</span>
+                                    <span className="text-[6px] sm:text-[6.5px] text-yellow-400 font-black tracking-widest uppercase">₹699 ONLY</span>
                                   </div>
-                                  <div className="flex items-center gap-2 mt-1">
-                                    <div className="w-8 h-8 rounded-full bg-[#0d2244] border border-blue-500/30 flex items-center justify-center relative shadow-[0_0_10px_rgba(59,130,246,0.2)]">
-                                      <svg viewBox="0 0 100 100" className="w-5 h-5 text-blue-400" fill="currentColor">
-                                        <circle cx="50" cy="50" r="30" opacity="0.3" />
-                                        <circle cx="50" cy="50" r="15" />
-                                      </svg>
+                                  <div className="flex items-center gap-1.5 mt-1.5 min-w-0">
+                                    <div className="w-8 h-8 rounded-full bg-purple-950/40 border border-purple-500/20 flex items-center justify-center shrink-0">
+                                      <Sparkles className="w-4 h-4 text-purple-400" />
                                     </div>
                                     <div className="flex flex-col min-w-0">
-                                      <span className="font-sans font-black text-xs tracking-wider text-white leading-none truncate">EMOGEN</span>
-                                      <span className="text-[6px] font-mono text-blue-300 tracking-wider uppercase mt-1 truncate">Innovating Your Future</span>
+                                      <span className="font-sans font-black text-[9.5px] sm:text-[10.5px] tracking-tight text-white leading-none truncate">AI VIBE CODING</span>
+                                      <span className="text-[6px] font-mono text-purple-300 tracking-wider uppercase mt-1 truncate">3-in-1 Course Poster</span>
                                     </div>
                                   </div>
-                                  <div className="text-[5.5px] text-blue-400/80 font-mono uppercase tracking-widest">
-                                    SYSTEMS ENGINEERING
+                                  <div className="text-[5px] sm:text-[5.5px] text-cyan-300/80 font-mono uppercase tracking-widest leading-none">
+                                    TAMIL • RECORDED CLASS • LIFETIME
                                   </div>
                                 </div>
 
-                                {/* Card 2: GREEN HAND (Green fist with leaf veins - Eco model) */}
+                                {/* Card 2: AI VIBE CODING MASTERY Target Audience (Image 2) */}
                                 <div 
                                   onClick={() => setSelectedProject({
-                                    title: "GREEN HAND Renewable Energy Logo",
-                                    description: "A majestic geometric fist merging seamlessly with organic leaf vein structures.",
-                                    details: "Created for climate action initiatives and energy investments, representing power, sustainable development, and clean resource utilization.",
-                                    toolsUsed: ['Adobe Illustrator', 'Figma', 'Vector Paths'],
+                                    title: "AI Vibe Coding Mastery - Poster v2",
+                                    description: "Target audience promotional advertisement banner designed for the 3-in-1 AI Vibe Coding Mastery bundle.",
+                                    details: "A customized variation of the marketing banner focusing on the target demographic of students, freelancers, and business owners, highlighting a structured friendly learning path with Tamil explanation.",
+                                    toolsUsed: ['UI/UX Design', 'Figma', 'Vector Illustration', 'Marketing Design'],
                                     visualElement: (
-                                      <div className="w-full h-full bg-[#051329] flex flex-col justify-center items-center text-white p-4">
-                                        <div className="w-12 h-12 rounded-lg bg-[#0a2347] border border-[#66CC00]/20 flex items-center justify-center text-[#66CC00] mb-2">
-                                          <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2">
-                                            <path d="M12 2a10 10 0 1 0 10 10" />
-                                            <path d="M12 12V6M12 12l4-4M12 12L8 8" />
-                                          </svg>
+                                      <div className="w-full h-full bg-[#050112] flex items-center justify-between p-4 relative overflow-hidden text-white font-sans">
+                                        {/* Background gradient effects */}
+                                        <div className="absolute top-1/2 left-2/3 -translate-y-1/2 -translate-x-1/2 w-48 h-48 bg-purple-600/20 rounded-full blur-2xl pointer-events-none" />
+                                        <div className="absolute top-1/3 left-1/4 -translate-y-1/2 -translate-x-1/2 w-32 h-32 bg-cyan-600/10 rounded-full blur-2xl pointer-events-none" />
+                                        
+                                        {/* Left Side Content */}
+                                        <div className="flex-1 flex flex-col justify-center items-start z-10 max-w-[55%]">
+                                          <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-[6px] sm:text-[7px] uppercase font-black tracking-widest px-1.5 py-0.5 rounded-full mb-1">
+                                            Perfect For All
+                                          </div>
+                                          <h1 className="text-[11px] sm:text-xs font-black tracking-tight leading-none text-white uppercase drop-shadow-md">
+                                            AI VIBE CODING <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">MASTERY</span>
+                                          </h1>
+                                          <p className="text-[5.5px] sm:text-[6px] text-cyan-300 font-mono tracking-wider uppercase mt-1 leading-none">
+                                            Students • Freelancers • Businesses
+                                          </p>
+                                          <div className="flex items-center gap-1.5 mt-2 bg-yellow-500/10 border border-yellow-500/20 px-1 py-0.5 rounded">
+                                            <span className="text-[6.5px] sm:text-[7.5px] font-black text-yellow-400">₹699 ONLY</span>
+                                            <span className="text-[5px] sm:text-[5.5px] text-neutral-400 line-through">₹2,999</span>
+                                          </div>
                                         </div>
-                                        <div className="text-sm font-sans font-black tracking-wider text-[#66CC00]">GREEN HAND</div>
+
+                                        {/* Right Side Vector Scene */}
+                                        <div className="flex items-center justify-center gap-1 z-10 relative">
+                                          {/* Glowing Laptop */}
+                                          <div className="relative">
+                                            <svg viewBox="0 0 100 60" className="w-[72px] sm:w-[84px] h-auto drop-shadow-[0_0_12px_rgba(34,211,238,0.3)]">
+                                              <rect x="15" y="5" width="70" height="42" rx="3" fill="#0f0b29" stroke="#1e1548" strokeWidth="1" />
+                                              <rect x="17" y="7" width="66" height="38" rx="2" fill="#04020f" />
+                                              <circle cx="50" cy="26" r="12" fill="none" stroke="#22d3ee" strokeWidth="1" strokeDasharray="3 1" />
+                                              <text x="50" y="29" textAnchor="middle" fill="#22d3ee" className="font-sans font-black text-[10px]">AI</text>
+                                              <path d="M 5,47 L 95,47 C 95,47 92,54 85,54 L 15,54 C 8,54 5,47 5,47 Z" fill="#2d3748" />
+                                              <rect x="35" y="48" width="30" height="2" fill="#4a5568" rx="0.5" />
+                                            </svg>
+                                          </div>
+                                          {/* Mini Waving Robot */}
+                                          <div className="absolute -left-3 bottom-0 scale-75">
+                                            <svg viewBox="0 0 60 70" className="w-[32px] sm:w-[36px] h-auto drop-shadow-[0_0_8px_rgba(168,85,247,0.35)]">
+                                              <rect x="12" y="15" width="36" height="26" rx="10" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.5" />
+                                              <rect x="16" y="19" width="28" height="18" rx="6" fill="#0a0524" />
+                                              <ellipse cx="23" cy="28" rx="3.5" ry="2.5" fill="#22d3ee" />
+                                              <ellipse cx="37" cy="28" rx="3.5" ry="2.5" fill="#22d3ee" />
+                                              <rect x="29" y="8" width="2" height="7" fill="#cbd5e1" />
+                                              <circle cx="30" cy="7" r="2.5" fill="#a855f7" />
+                                              <rect x="18" y="44" width="24" height="20" rx="8" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.5" />
+                                              <circle cx="30" cy="52" r="3.5" fill="#a855f7" opacity="0.8" />
+                                              <path d="M 18,48 C 12,46 8,36 10,34 C 12,32 16,40 18,44 Z" fill="#ffffff" />
+                                              <path d="M 42,48 C 48,50 52,56 50,58 C 48,60 44,52 42,48 Z" fill="#ffffff" />
+                                            </svg>
+                                          </div>
+                                        </div>
                                       </div>
                                     )
                                   })}
-                                  className="bg-[#051329] rounded-xl p-4 flex flex-col justify-between h-28 sm:h-32 text-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer relative overflow-hidden group border border-[#66CC00]/10"
+                                  className="bg-[#050112] rounded-xl p-3 flex flex-col justify-between h-28 sm:h-32 text-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer relative overflow-hidden group border border-purple-950/20"
                                 >
-                                  <div className="absolute inset-0 bg-radial from-[#66CC00]/5 via-transparent to-transparent pointer-events-none" />
+                                  {/* Preview layout in the bento grid card */}
+                                  <div className="absolute inset-0 bg-radial from-purple-500/5 to-transparent pointer-events-none group-hover:from-purple-500/10 transition-all z-10" />
                                   <div className="flex justify-between items-start">
-                                    <span className="text-[7px] uppercase tracking-widest text-[#66CC00] font-bold">Eco Action</span>
-                                    <span className="text-[6.5px] bg-[#66CC00]/10 text-[#66CC00] px-1.5 py-0.5 rounded font-bold font-mono">CONSERVE</span>
+                                    <span className="text-[6.5px] sm:text-[7px] uppercase tracking-widest text-purple-400 font-bold bg-purple-500/10 px-1 py-0.5 rounded">Demographic Ad</span>
+                                    <span className="text-[6px] sm:text-[6.5px] text-yellow-400 font-black tracking-widest uppercase">₹699 ONLY</span>
                                   </div>
-                                  <div className="flex items-center gap-2 mt-1">
-                                    <div className="w-8 h-8 rounded-lg bg-[#0a2347] border border-[#66CC00]/20 flex items-center justify-center text-[#66CC00] shrink-0">
-                                      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2">
-                                        <path d="M12 2a10 10 0 1 0 10 10M12 2v10M5 9h14" />
-                                      </svg>
+                                  <div className="flex items-center gap-1.5 mt-1.5 min-w-0">
+                                    <div className="w-8 h-8 rounded-full bg-purple-950/40 border border-purple-500/20 flex items-center justify-center shrink-0">
+                                      <Users className="w-4 h-4 text-purple-400" />
                                     </div>
                                     <div className="flex flex-col min-w-0">
-                                      <span className="font-sans font-black text-xs tracking-wider text-white leading-none truncate">GREEN HAND</span>
-                                      <span className="text-[6px] font-mono text-[#66CC00] tracking-widest uppercase mt-1 truncate">Power of Nature</span>
+                                      <span className="font-sans font-black text-[9.5px] sm:text-[10.5px] tracking-tight text-white leading-none truncate">AI VIBE CODING</span>
+                                      <span className="text-[6px] font-mono text-purple-300 tracking-wider uppercase mt-1 truncate">Targeted Demographic Poster</span>
                                     </div>
                                   </div>
-                                  <div className="text-[5.5px] text-[#66CC00]/60 font-mono uppercase tracking-widest">
-                                    RENEWABLE STRATEGIES
+                                  <div className="text-[5px] sm:text-[5.5px] text-cyan-300/80 font-mono uppercase tracking-widest leading-none">
+                                    STUDENTS • FREELANCERS • BUSINESS OWNERS
                                   </div>
                                 </div>
 
@@ -3008,7 +3185,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookMeeting }) => {
                                   LOGO &amp;
                                 </h1>
                                 <h2 className="font-sans font-black text-green-500 text-3xl sm:text-4xl md:text-5xl lg:text-6xl uppercase tracking-tighter leading-none">
-                                  DESIGNS
+                                  BRANDING
                                 </h2>
                                 <p className="text-neutral-500 text-[10px] sm:text-xs leading-relaxed max-w-sm mt-3 font-medium">
                                   Professional logos and complete branding solutions that give your business a strong, consistent, and modern identity.
@@ -3038,7 +3215,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onBookMeeting }) => {
                                   LANDING &amp;
                                 </h1>
                                 <h2 className="font-sans font-black text-neutral-800 text-3xl sm:text-4xl md:text-5xl lg:text-6xl uppercase tracking-tighter leading-none">
-                                  WEBSITES DESIGNS
+                                  WEBSITES
                                 </h2>
                                 <p className="text-neutral-500 text-[10px] sm:text-xs leading-relaxed max-w-sm mt-3 font-medium">
                                   Deploying modular interfaces, clean visual hierarchy, and high-fidelity mockups built around sustainable tech services.

@@ -27,7 +27,7 @@ export default function App() {
     if (sectionId === 'about') {
       targetId = 'about-me';
     } else if (sectionId === 'work') {
-      targetId = 'work';
+      targetId = 'my-projects';
     } else if (sectionId === 'hero') {
       targetId = 'hero';
     }
